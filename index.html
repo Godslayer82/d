@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Alert</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff00;
+    font-family:monospace;
+    overflow:hidden;
+}
+
+#virusScreen{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+h1{
+    color:red;
+    font-size:60px;
+    animation:flash .4s infinite;
+}
+
+@keyframes flash{
+    0%{opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:1;}
+}
+
+#log{
+    margin-top:20px;
+    width:80%;
+    max-width:900px;
+    height:250px;
+    border:2px solid #00ff00;
+    padding:10px;
+    overflow:hidden;
+    text-align:left;
+    background:#000;
+}
+
+.warning{
+    color:yellow;
+}
+</style>
+</head>
+<body>
+
+<div id="virusScreen">
+    <h1>⚠ SYSTEM BREACH DETECTED ⚠</h1>
+    <div class="warning">Scanning files...</div>
+    <div id="log"></div>
+</div>
+
+<script>
+const log = document.getElementById("log");
+
+const messages = [
+"Accessing system files...",
+"Downloading encrypted data...",
+"Bypassing firewall...",
+"Injecting payload...",
+"Uploading passwords...",
+"Tracking location...",
+"Disabling antivirus...",
+"Access granted.",
+"WARNING: Critical threat detected.",
+"Deleting files...",
+"Taking control of webcam...",
+"System compromised."
+];
+
+let i = 0;
+
+const interval = setInterval(() => {
+    if(i < messages.length){
+        log.innerHTML += messages[i] + "<br>";
+        log.scrollTop = log.scrollHeight;
+        i++;
+    } else {
+        clearInterval(interval);
+
+        setTimeout(() => {
+            window.location.href =
+            "https://cameroncodesstuff.github.io/nexus/";
+        }, 2000);
+    }
+}, 700);
+</script>
+
+</body>
+</html>
